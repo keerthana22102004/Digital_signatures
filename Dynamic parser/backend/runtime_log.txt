@@ -1,0 +1,37 @@
+[WARNING] Weak hashing algorithm used: MD5
+  At: TestApp.main (Line: 6)
+  Vulnerable Code: MessageDigest.getInstance("MD5")
+  Corrected Code: MessageDigest.getInstance("SHA-256")
+  Mitigation: Use stronger algorithms like SHA-256, SHA-3, or bcrypt
+
+[WARNING] initSign(PrivateKey) called without SecureRandom. May result in predictable signatures.
+  At: TestApp.main (Line: 16)
+  Vulnerable Code: signature.initSign(privateKey)
+  Corrected Code: signature.initSign(privateKey, new SecureRandom())
+  Mitigation: Always use a strong SecureRandom to avoid predictable signature generation
+
+[WARNING] Signature.sign() called without prior update(). Potential vulnerability.
+  At: TestApp.main (Line: 17)
+  Vulnerable Code: signature.sign()
+  Corrected Code: 
+     signature.update(data);
+     byte[] digitalSignature = signature.sign();
+  Mitigation: Always call update() with the data to be signed before calling sign()
+
+[WARNING] initVerify(PublicKey) used without certificate validation. Potential vulnerability.
+  At: TestApp.main (Line: 20)
+  Vulnerable Code: signature.initVerify(publicKey)
+  Corrected Code: 
+     cert.checkValidity();
+     cert.verify(caPublicKey);
+     signature.initVerify(cert.getPublicKey());
+  Mitigation: Always validate certificates using checkValidity() and verify() methods
+
+[WARNING] Signature.verify() called without prior update(). Potential vulnerability.
+  At: TestApp.main (Line: 21)
+  Vulnerable Code: signature.verify(signatureBytes)
+  Corrected Code: 
+     signature.update(data);
+     boolean verified = signature.verify(signatureBytes);
+  Mitigation: Always call update() with the data to be verified before calling verify()
+

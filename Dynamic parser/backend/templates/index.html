@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Java Vulnerability Scanner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        h2 {
+            color: #333;
+        }
+        form {
+            margin-bottom: 30px;
+        }
+        input[type="file"] {
+            padding: 6px;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #4285f4;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border: 1px solid #ddd;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h2>Upload a Java File for Vulnerability Scan</h2>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Upload & Scan</button>
+    </form>
+
+    {% if result %}
+    <h3>Scan Output:</h3>
+    <pre>{{ result }}</pre>
+    {% endif %}
+</body>
+</html>
